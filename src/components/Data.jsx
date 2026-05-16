@@ -1,7 +1,7 @@
 import Form from "./Form";
 import Weather from "./Weather";
 import { useState } from 'react';
-import { BASE_URL as url, API_KEY as key } from '../utils/constant';
+import { VITE_BASE_URL as url, VITE_API_KEY as key } from '../utils/constant.js.env';
 
 
 
