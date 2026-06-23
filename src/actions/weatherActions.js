@@ -16,22 +16,42 @@ export const setMessage = (message) => {
     }
 }
 
-export const fetchWeather = (city) => (dispatch) => {
-    fetch(`${url}/data/2.5/weather?q=${city}&appid=${key}&units=metric`)
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            dispatch(setWeather({
-                country: data.sys.country,
-                city: data.name,
-                temperature: data.main.temp,
-                pressure: data.main.pressure,
-                sunset: data.sys.sunset,
-            }))
-            dispatch(setMessage(''));
-        }).catch(error => {
-            dispatch(setWeather({}));
-            dispatch(setMessage('Enter a valid city name to get the weather information.'));
+export const fetchWeather = (city) => async (dispatch) => {
 
-        });
+    try {
+        const response = await fetch(`${url}/data/2.5/weather?q=${city}&appid=${key}&units=metric`);
+        const data = await response.json();
+        dispatch(setWeather({
+            country: data.sys.country,
+            city: data.name,
+            temperature: data.main.temp,
+            pressure: data.main.pressure,
+            sunset: data.sys.sunset,
+        }))
+        dispatch(setMessage(''));
+    }
+    catch (error) {
+        dispatch(setWeather({}));
+        dispatch(setMessage('Enter a valid city name to get the weather information.'));
+    }
 }
+
+// export const fetchWeather = (city) => (dispatch) => {
+//     fetch(`${url}/data/2.5/weather?q=${city}&appid=${key}&units=metric`)
+//         .then(response => response.json())
+//         .then(data => {
+//             console.log(data);
+//             dispatch(setWeather({
+//                 country: data.sys.country,
+//                 city: data.name,
+//                 temperature: data.main.temp,
+//                 pressure: data.main.pressure,
+//                 sunset: data.sys.sunset,
+//             }))
+//             dispatch(setMessage(''));
+//         }).catch(error => {
+//             dispatch(setWeather({}));
+//             dispatch(setMessage('Enter a valid city name to get the weather information.'));
+
+//         });
+// }
